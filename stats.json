@@ -1,6 +1,6 @@
 {
   "repo": "neckarshore-websites/rauhut-website",
-  "audited_sha": "7d28b4cc2daf26ba1b965d1987522f5d81c3c1c7",
+  "audited_sha": "8fae8ac1433c8beec835da77468390fac87de661",
   "red": false,
   "red_detail": null,
   "tests": {
@@ -12,5 +12,5 @@
     "declared": {},
     "lenses": {}
   },
-  "updatedAt": "2026-12-01T08:37:18Z"
+  "updatedAt": "2026-12-01T13:32:53Z"
 }
