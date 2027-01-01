@@ -2,6 +2,7 @@
 
 import { KONTAKT } from "@/lib/kontakt-config";
 import { honeypotAusgeloest } from "@/lib/honeypot";
+import { mailErrorCodes } from "@/lib/mail-error";
 import nodemailer from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { CAPTCHA_FORM_FIELD, verifyCaptchaToken } from "@/lib/captcha/verify";
@@ -215,7 +216,9 @@ export async function sendContact(
       text: textBody,
     });
     if (info.rejected.length > 0) {
-      console.error("[rauhut Contact] SMTP rejected recipient(s)", info.rejected);
+      console.error(
+        `[rauhut Contact] owner mail refused for some recipients: ${mailErrorCodes(info.rejectedErrors?.[0])}`,
+      );
       return {
         status: "error",
         message: copy.transportFailure,
@@ -237,12 +240,12 @@ export async function sendContact(
         text: buildConfirmationText(lang, name, message),
       });
     } catch (err) {
-      console.error("[rauhut Contact] confirmation copy failed", err);
+      console.error(`[rauhut Contact] confirmation copy failed: ${mailErrorCodes(err)}`);
     }
 
     return { status: "success" };
   } catch (err) {
-    console.error("[rauhut Contact] SMTP send threw", err);
+    console.error(`[rauhut Contact] owner mail failed: ${mailErrorCodes(err)}`);
     return {
       status: "error",
       message: copy.transportFailure,
